@@ -10,7 +10,7 @@ language rules.
 ## Features
 
 - Filetype detection and `; %s` comment configuration.
-- Highlighting for instructions, registers, layouts, fields, numbers, and comments.
+- Highlighting for instructions, layouts, fields, numbers, and comments.
 - All 240 active fixed-width integer and floating-point operation/type spellings, including
   strict f32/f64 conversions and bitcasts.
 - Optional diagnostics and standard Neovim LSP features through the real RZA language server.
