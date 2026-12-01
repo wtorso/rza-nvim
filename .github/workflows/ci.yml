@@ -21,7 +21,7 @@ jobs:
         uses: actions/checkout@v5
         with:
           repository: wtorso/rza
-          ref: 46071861d877a0c676b41e6a5024965b9ec73904
+          ref: fb3e5728dab7ac555ae19716942b9e305cddfa61
           path: rza-source
       - name: Install C3 0.8.5_1
         shell: bash
