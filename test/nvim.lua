@@ -61,7 +61,7 @@ local opcodes = {
     "cav", "res", "med", "view", "raise", "decay", "probe", "load", "loadb",
     "mov", "store", "storeb", "slt", "inc", "dec", "await", "print",
     "jmp", "brz", "brnz", "call", "proc", "casc", "acasc", "endc", "ret",
-    "layout", "coptime", "add", "sub", "mul", "div", "mod", "and", "or", "xor",
+    "layout", "comptime", "add", "sub", "mul", "div", "mod", "and", "or", "xor",
     "shl", "shr", "ushr", "cadd", "csub", "cmul", "cinc", "cdec", "crc32c",
 }
 
@@ -164,10 +164,10 @@ vim.cmd("runtime! syntax/rza.vim")
 check_group(1, 6, "rzaLabel")
 
 vim.cmd("enew")
-vim.api.nvim_buf_set_lines(0, 0, -1, true, {"coptime N:i64 = 40 + 2", "loop(current, i):"})
+vim.api.nvim_buf_set_lines(0, 0, -1, true, {"comptime N:i64 = 40 + 2", "loop(current, i):"})
 vim.cmd("runtime! syntax/rza.vim")
 check_group(1, 1, "rzaKeyword")
-check_group(1, 11, "rzaScalarType")
+check_group(1, 12, "rzaScalarType")
 check_group(2, 1, "rzaLabel")
 
 if #failures > 0 then
