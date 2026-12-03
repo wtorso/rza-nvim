@@ -157,11 +157,30 @@ vim.api.nvim_buf_set_lines(0, 0, -1, true, {"loop:"})
 vim.cmd("runtime! syntax/rza.vim")
 check_group(1, 1, "rzaLabel")
 
-vim.cmd("enew")
-vim.api.nvim_buf_set_lines(0, 0, -1, true,
-    {"proc convert(input_m: ro, result_m: rw):"})
-vim.cmd("runtime! syntax/rza.vim")
-check_group(1, 6, "rzaLabel")
+local procedure_headers = {
+    "proc p:",
+    "proc p():",
+    "proc p(a):",
+    "proc p(a)():",
+    "proc p(a)(input_m:ro):",
+    "proc p(input_m:ro):",
+}
+for _, header in ipairs(procedure_headers) do
+    vim.cmd("enew")
+    vim.api.nvim_buf_set_lines(0, 0, -1, true, {header})
+    vim.cmd("runtime! syntax/rza.vim")
+    check_group(1, 6, "rzaLabel")
+    local mediator = header:find("input_m", 1, true)
+    if mediator then check_group(1, mediator, "rzaLabel") end
+    local empty_suffix = header:find(")(", 1, true)
+    if empty_suffix then check_group(1, empty_suffix + 1, "rzaLabel") end
+end
+for _, call in ipairs({"call answer, add(left, right)", "call add(left, right)"}) do
+    vim.cmd("enew")
+    vim.api.nvim_buf_set_lines(0, 0, -1, true, {call})
+    vim.cmd("runtime! syntax/rza.vim")
+    check_group(1, 1, "rzaKeyword")
+end
 
 vim.cmd("enew")
 vim.api.nvim_buf_set_lines(0, 0, -1, true, {"comptime N:i64 = 40 + 2", "loop(current, i):"})

@@ -18,7 +18,7 @@ syn match rzaLayout "\v<[A-Z][A-Za-z0-9_]*>"
 syn keyword rzaConstant field
 syn match rzaField "\]\.\zs[a-z_][a-z0-9_]*"
 syn match rzaLabel "\(proc\s\+\)\@<=[a-z_][a-z0-9_]*"
-syn match rzaLabel "\v^\s*\zs[a-z_][a-z0-9_]*%(\([^)]*\))?\ze:"
+syn match rzaLabel "\v^\s*\zs[a-z_][a-z0-9_]*%(\([^)]*\)){0,2}\ze:"
 syn match rzaNumber "\v(^|[^A-Za-z0-9_])\zs-?\d+>"
 syn match rzaNumber "\v(^|[^A-Za-z0-9_])\zs-?0x[0-9A-Fa-f]+>"
 syn region rzaComment start=";" end="$"
